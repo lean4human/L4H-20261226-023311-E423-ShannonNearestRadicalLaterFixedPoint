@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a(1) = 1, a(2) = 2",
+      "id": "seeds",
+      "lean_fragment": "a 1 = 1 ∧ a 2 = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n > 2",
+      "id": "start",
+      "lean_fragment": "3 ≤ n → n ≤ N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an unused number",
+      "id": "unused",
+      "lean_fragment": "0 < x ∧ (∀ j : ℕ, 1 ≤ j → j < n → a j ≠ x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "shares a factor with a(n-1)",
+      "id": "common",
+      "lean_fragment": "1 < Nat.gcd x (a (n - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "rad(k) = A007947(k)",
+      "id": "radical",
+      "lean_fragment": "∏ p ∈ (u * v).primeFactors, p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "has not previously occurred",
+      "id": "previous",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → j + 1 < n → edgeRad x (a (n - 1)) ≠ edgeRad (a j) (a (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "as close as possible to a(n-1)",
+      "id": "choice",
+      "lean_fragment": "∀ x : ℕ, radicalOption a n x →\n      Nat.dist (a n) (a (n - 1)) < Nat.dist x (a (n - 1)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the smaller is chosen",
+      "id": "tie",
+      "lean_fragment": "Nat.dist (a n) (a (n - 1)) = Nat.dist x (a (n - 1)) ∧ a n ≤ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first 10^7 terms",
+      "id": "limit",
+      "lean_fragment": "10000000 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it is likely more exist",
+      "id": "later",
+      "lean_fragment": "∃ n : ℕ, 10000000 < n ∧ ∃ a : ℕ → ℕ, nearestRadicalPrefix a n ∧ a n = n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7186537169218ba510c0875f10a61547c33b0abd",
+  "reading": {
+    "en": {
+      "contribution": "A single later equality would establish the expectation. No claim of infinitely many fixed points is made.",
+      "credit": "Scott R. Shannon suggested that further fixed points likely exist after his finite search.",
+      "motivation": "An apparent crossing in the plot can skip the diagonal. Will a later term hit its own index exactly?",
+      "statement": "In Shannon’s nearest unused sequence with a shared factor and a new adjacent product radical, is there an index $n>10^7$ for which $a(n)=n$?",
+      "title": "A later fixed point for Shannon’s nearest unused sequence with distinct adjacent product radicals"
+    },
+    "zh": {
+      "contribution": "只需再找到一个满足等式的下标即可确认这一预期。这里没有断言不动点有无穷多个。",
+      "credit": "Scott R. Shannon 报告了有限范围内的搜索结果，并猜测还会有别的不动点。",
+      "motivation": "图上的一次穿越可能直接跳过对角线。后面还会有某一项恰好等于自己的下标吗？",
+      "statement": "香农的就近选数数列要求与前项有非平凡公因子，且相邻乘积的根基未曾出现。是否存在 $n>10^7$ 使得 $a(n)=n$？",
+      "title": "香农相邻乘积根基互异的就近选数数列还有不动点吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-023311-E423-ShannonNearestRadicalLaterFixedPoint",
+  "review_scope": {
+    "boundary_cases": "The inequality is strict. Neither the two seeds nor the two later fixed points already listed can witness it.",
+    "correspondence": {
+      "conclusion": "Some valid prefix ends at a fixed point beyond the reported range.",
+      "correspondence": "The terminal index is larger than the cutoff and its value equals the index. A valid prefix determines all choices from the seeds through that index.",
+      "definitions": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+      "hypotheses": "Start with $a(1)=1$ and $a(2)=2$. Write $\\operatorname{rad}(t)$ for the product of the distinct prime divisors of $t$. At step $n\\ge3$ put $u=a(n-1)$. Among unused positive integers $x$ with $\\gcd(x,u)>1$ and\n$$\\operatorname{rad}(xu)\\ne\\operatorname{rad}(a(j)a(j+1))\\quad(1\\le j\\le n-2),$$\nchoose one minimizing $|x-u|$. In a tie choose the smaller integer.",
+      "reviewer": "site-review-eQIplw3suKrxnrFys8Q7KRalTBfValCONxlczt8pssc",
+      "scope": "The inequality is strict. Neither the two seeds nor the two later fixed points already listed can witness it.",
+      "source_statement": "In Shannon’s nearest unused sequence with a shared factor and a new adjacent product radical, is there an index $n>10^7$ for which $a(n)=n$?"
+    },
+    "dependencies": "Positive integers, prime factors, finite products, greatest common divisors, natural distance and lists.",
+    "domains": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+    "nonvacuity": "A fresh prime larger than all values in the prefix times the preceding term gives an eligible candidate. Its new prime divisor distinguishes its product radical. The previous value is at least two after the seeds. The finite prefix predicate fixes the smaller value in each tie.",
+    "preparer": "site-publication-7186537169218ba510c0875f10a61547c33b0abd",
+    "reviewer": "site-review-eQIplw3suKrxnrFys8Q7KRalTBfValCONxlczt8pssc",
+    "source_sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83",
+    "target_digest": "3228a96ff1935d75ca3dda61edb05b9fac703384f511d6a201beeccdaeda00ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott R. Shannon"
+    ],
+    "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the expectation of more fixed points.",
+    "path": "README.md",
+    "prior_credit": "Scott R. Shannon suggested that further fixed points likely exist after his finite search.",
+    "revision": "7186537169218ba510c0875f10a61547c33b0abd",
+    "sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83"
+  },
+  "source_digest": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83",
+  "sources": {
+    "README.md": {
+      "sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.PrimeFin\nimport Mathlib.Data.Nat.Dist\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\ndef edgeRad (u v : ℕ) : ℕ := ∏ p ∈ (u * v).primeFactors, p\n\ndef radicalOption (a : ℕ → ℕ) (n x : ℕ) : Prop :=\n  0 < x ∧ (∀ j : ℕ, 1 ≤ j → j < n → a j ≠ x) ∧\n  1 < Nat.gcd x (a (n - 1)) ∧\n  ∀ j : ℕ, 1 ≤ j → j + 1 < n → edgeRad x (a (n - 1)) ≠ edgeRad (a j) (a (j + 1))\n\ndef nearestRadicalPrefix (a : ℕ → ℕ) (N : ℕ) : Prop :=\n  a 1 = 1 ∧ a 2 = 2 ∧\n  ∀ n : ℕ, 3 ≤ n → n ≤ N →\n    radicalOption a n (a n) ∧\n    ∀ x : ℕ, radicalOption a n x →\n      Nat.dist (a n) (a (n - 1)) < Nat.dist x (a (n - 1)) ∨\n      (Nat.dist (a n) (a (n - 1)) = Nat.dist x (a (n - 1)) ∧ a n ≤ x)\n\ndef wishpool_target_prop : Prop :=\n  ∃ n : ℕ, 10000000 < n ∧ ∃ a : ℕ → ℕ, nearestRadicalPrefix a n ∧ a n = n\n",
+    "state": "preparing",
+    "target_digest": "3228a96ff1935d75ca3dda61edb05b9fac703384f511d6a201beeccdaeda00ed"
+  },
+  "target_id": "proposition"
+}
