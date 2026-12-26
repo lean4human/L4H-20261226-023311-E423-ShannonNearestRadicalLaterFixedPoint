@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3228a96ff1935d75ca3dda61edb05b9fac703384f511d6a201beeccdaeda00ed",
-      "source": {
-        "revision": "7186537169218ba510c0875f10a61547c33b0abd",
-        "path": "README.md",
-        "sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the expectation of more fixed points.",
-        "prior_credit": "Scott R. Shannon suggested that further fixed points likely exist after his finite search."
-      },
       "reading": {
         "en": {
           "statement": "In Shannon’s nearest unused sequence with a shared factor and a new adjacent product radical, is there an index $n>10^7$ for which $a(n)=n$?",
@@ -35,7 +23,43 @@
           "title": "香农相邻乘积根基互异的就近选数数列还有不动点吗",
           "value": "只需再找到一个满足等式的下标即可确认这一预期。这里没有断言不动点有无穷多个。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The inequality is strict. Neither the two seeds nor the two later fixed points already listed can witness it.",
+        "correspondence": {
+          "conclusion": "Some valid prefix ends at a fixed point beyond the reported range.",
+          "correspondence": "The terminal index is larger than the cutoff and its value equals the index. A valid prefix determines all choices from the seeds through that index.",
+          "definitions": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+          "hypotheses": "Start with $a(1)=1$ and $a(2)=2$. Write $\\operatorname{rad}(t)$ for the product of the distinct prime divisors of $t$. At step $n\\ge3$ put $u=a(n-1)$. Among unused positive integers $x$ with $\\gcd(x,u)>1$ and\n$$\\operatorname{rad}(xu)\\ne\\operatorname{rad}(a(j)a(j+1))\\quad(1\\le j\\le n-2),$$\nchoose one minimizing $|x-u|$. In a tie choose the smaller integer.",
+          "reviewer": "site-review-eQIplw3suKrxnrFys8Q7KRalTBfValCONxlczt8pssc",
+          "scope": "The inequality is strict. Neither the two seeds nor the two later fixed points already listed can witness it.",
+          "source_statement": "In Shannon’s nearest unused sequence with a shared factor and a new adjacent product radical, is there an index $n>10^7$ for which $a(n)=n$?"
+        },
+        "dependencies": "Positive integers, prime factors, finite products, greatest common divisors, natural distance and lists.",
+        "domains": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+        "evidence": {
+          "audit_sha256": "27d68a8f3460cfdd9469afbd86627d47de08c6dcdedc68912a0fb8ab619ed369",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0a96619d9a54abfc9a4ec1efce561b8ebd1998ff97957ce1f8c181931908dfb"
+        },
+        "nonvacuity": "A fresh prime larger than all values in the prefix times the preceding term gives an eligible candidate. Its new prime divisor distinguishes its product radical. The previous value is at least two after the seeds. The finite prefix predicate fixes the smaller value in each tie.",
+        "preparer": "site-publication-7186537169218ba510c0875f10a61547c33b0abd",
+        "reviewer": "site-review-eQIplw3suKrxnrFys8Q7KRalTBfValCONxlczt8pssc",
+        "source_sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83",
+        "target_digest": "3228a96ff1935d75ca3dda61edb05b9fac703384f511d6a201beeccdaeda00ed"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the expectation of more fixed points.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon suggested that further fixed points likely exist after his finite search.",
+        "revision": "7186537169218ba510c0875f10a61547c33b0abd",
+        "sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83"
+      },
+      "state": "ready",
+      "target_digest": "3228a96ff1935d75ca3dda61edb05b9fac703384f511d6a201beeccdaeda00ed"
     }
   }
 }
