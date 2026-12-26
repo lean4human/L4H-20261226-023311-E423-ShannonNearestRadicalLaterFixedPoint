@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-023311-E423-ShannonNearestRadicalLaterFixedPoint",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3228a96ff1935d75ca3dda61edb05b9fac703384f511d6a201beeccdaeda00ed",
+      "source": {
+        "revision": "7186537169218ba510c0875f10a61547c33b0abd",
+        "path": "README.md",
+        "sha256": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83",
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines five through eight, the expectation of more fixed points.",
+        "prior_credit": "Scott R. Shannon suggested that further fixed points likely exist after his finite search."
+      },
+      "reading": {
+        "en": {
+          "statement": "In Shannon’s nearest unused sequence with a shared factor and a new adjacent product radical, is there an index $n>10^7$ for which $a(n)=n$?",
+          "title": "A later fixed point for Shannon’s nearest unused sequence with distinct adjacent product radicals",
+          "value": "A single later equality would establish the expectation. No claim of infinitely many fixed points is made."
+        },
+        "zh": {
+          "statement": "香农的就近选数数列要求与前项有非平凡公因子，且相邻乘积的根基未曾出现。是否存在 $n>10^7$ 使得 $a(n)=n$？",
+          "title": "香农相邻乘积根基互异的就近选数数列还有不动点吗",
+          "value": "只需再找到一个满足等式的下标即可确认这一预期。这里没有断言不动点有无穷多个。"
+        }
+      }
+    }
+  }
 }
