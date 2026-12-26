@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A prefix ending at one still fixes the second seed, which does not constrain any pre-seed choice.",
+      "clause": "seeds",
+      "conclusion": "The starting history is [1,2], with the first edge carrying radical two.",
+      "definitions": "The Lean numerals are one and two in the natural number codomain.",
+      "dependencies": "The first seed is used in the history filter even though it has no common divisor greater than one.",
+      "hypotheses": "The seed equalities are conjuncts independent of the bound N and the selection rule.",
+      "nonvacuity": "The first edge product is one times two and its sole prime divisor is two.",
+      "quantifiers": "The conditions fix the values at indices one and two for every prefix bound.",
+      "scope_and_credit": "Both seed values appear in the defining line of the original sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to two the selection condition has no instances. At N equal to three it applies once.",
+      "clause": "start",
+      "conclusion": "For N at least three every position in the interval has a legal minimum.",
+      "definitions": "The predecessor at index n minus one is an ordinary natural index in this interval.",
+      "dependencies": "This bound determines all indices on which admissibility and minimization are required.",
+      "hypotheses": "No selection condition is imposed on either of the two assigned seed values.",
+      "nonvacuity": "At the first choice the preceding term is two and the next value is six.",
+      "quantifiers": "The selection condition ranges over natural indices from three through the prefix bound inclusive.",
+      "scope_and_credit": "The source says n greater than two. The finite abstraction limits only the endpoint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate zero fails positivity. The current value fails because it occurs at n minus one.",
+      "clause": "unused",
+      "conclusion": "A legal move cannot repeat a seed or any previously selected term.",
+      "definitions": "Unused means the candidate differs from every value already chosen, including both seed values.",
+      "dependencies": "The test only reads previously assigned values. It ignores the extension of the total function past N.",
+      "hypotheses": "At a tested step the bound n is at least three, so each seed occurs among the prior positions.",
+      "nonvacuity": "At n equal to five the candidate eight has not appeared in the history [1,2,6,10].",
+      "quantifiers": "The candidate is a positive natural number and prior indices run from one through n minus one.",
+      "scope_and_credit": "The positivity and nonuse tests implement the original instruction to choose an unused number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Gcd one fails the strict comparison. Gcd two already satisfies it.",
+      "clause": "common",
+      "conclusion": "A legal pair has a nontrivial common divisor and coprime pairs are excluded.",
+      "definitions": "Gcd strictly greater than one expresses the existence of a shared divisor greater than one.",
+      "dependencies": "This comparison is independent of whether the prospective edge radical is fresh.",
+      "hypotheses": "The immediately preceding positive value is supplied by the seed or by an earlier legal move.",
+      "nonvacuity": "At the fifth step gcd of ten and eight is two, whereas gcd of ten and nine is one.",
+      "quantifiers": "The common-factor condition applies to each positive candidate at each post-seed step.",
+      "scope_and_credit": "The test directly instantiates the shared-factor requirement of the defining line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radical of eighty is ten because the prime support is exactly two and five.",
+      "clause": "radical",
+      "conclusion": "The resulting label retains the prime support of the product and drops prime multiplicities.",
+      "definitions": "The finite set of prime factors contains each prime once. Its product is the squarefree kernel.",
+      "dependencies": "Euclid's lemma gives the support of a product as the union of the individual supports.",
+      "hypotheses": "Positivity of both entries follows from the seeds and the admissibility tests.",
+      "nonvacuity": "For an independent replay the union of the two positive supports yields the least common multiple of their radicals.",
+      "quantifiers": "Each test evaluates a radical at the product of two positive natural values.",
+      "scope_and_credit": "The radical definition agrees with R. Muller's referenced OEIS A007947 and the pinned analogous Lean definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index three the seed edge is the sole prior edge. The prospective edge is excluded from the prior list.",
+      "clause": "previous",
+      "conclusion": "A legal move contributes a label different from all already used labels.",
+      "definitions": "The edge at j uses exactly the values at j and j plus one.",
+      "dependencies": "Commutativity of multiplication makes the older formalization's reversed list order irrelevant to label membership.",
+      "hypotheses": "The candidate is tested against every completed earlier edge, including the edge between the seeds.",
+      "nonvacuity": "Before the fifth choice the earlier labels are two, six and thirty, so label ten is fresh.",
+      "quantifiers": "Earlier edge indices start at one and satisfy j plus one strictly less than the current index.",
+      "scope_and_credit": "The strict cutoff formalizes the publication's requirement that the product radical has not occurred before.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At step five distance one yields nine and eleven, both coprime to ten.",
+      "clause": "choice",
+      "conclusion": "No candidate can have strictly smaller distance than the selected value.",
+      "definitions": "Natural distance is the sum of the two truncated differences and equals absolute difference.",
+      "dependencies": "Well-ordering gives a least distance. A minimum over all legal candidates is stronger than a finite sample.",
+      "hypotheses": "The chosen value must itself pass the candidate predicate before its distance is compared.",
+      "nonvacuity": "There is always an eligible candidate using the preceding value times a prime larger than the whole prefix.",
+      "quantifiers": "Every legal positive natural candidate competes at the same step and against the same history.",
+      "scope_and_credit": "The comparator encodes the nearest rule in A394421. A392505 minimizes the candidate's value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distance zero does not arise for a fresh candidate because the current value is already used.",
+      "clause": "tie",
+      "conclusion": "The selected value is at most every other value tied for minimum distance.",
+      "definitions": "Equal natural distances invoke comparison of the candidate values themselves.",
+      "dependencies": "Together the two comparisons imply uniqueness for each legal prefix by antisymmetry.",
+      "hypotheses": "Only an admissible candidate at the same distance triggers the tie branch.",
+      "nonvacuity": "At index eleven both twenty-four and twenty-eight are eligible at distance two from twenty-six.",
+      "quantifiers": "The second comparison ranges over every candidate at the chosen minimum distance.",
+      "scope_and_credit": "The source explicitly prefers the smaller value when a distance tie occurs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index ten million itself is outside the proposed domain.",
+      "clause": "limit",
+      "conclusion": "An already reported fixed point in the finite range cannot discharge the proposition.",
+      "definitions": "The lower threshold is the end of the finite range in the preceding source comment.",
+      "dependencies": "A replay stopping at the original bound gives no evidence that the new existential is false.",
+      "hypotheses": "A witness must satisfy the prefix rule through its own final index.",
+      "nonvacuity": "The smaller known fixed points clarify the new range and are excluded by its strict inequality.",
+      "quantifiers": "The existential index must strictly exceed ten million, with no upper bound asserted.",
+      "scope_and_credit": "The strict threshold disambiguates Shannon's expectation of more fixed points after this range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "None of the four observed indices is admissible as a witness to the new question.",
+      "clause": "later",
+      "conclusion": "A positive answer would supply an additional fixed point. It need not produce infinitely many.",
+      "definitions": "The fixed-point test is a n equals n, with n strictly above the published finite cutoff.",
+      "dependencies": "A candidate witness requires the full prefix or an equivalent certificate, not only local equality.",
+      "hypotheses": "The same admissibility and ordering conditions apply at all earlier post-seed positions.",
+      "nonvacuity": "Fresh-prime extension shows legal prefixes exist beyond the cutoff without forcing a fixed point.",
+      "quantifiers": "There is a single existential index and a corresponding complete legal prefix witnessing equality.",
+      "scope_and_credit": "The source says more are likely. The publication correctly phrases the formal target as a question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0a96619d9a54abfc9a4ec1efce561b8ebd1998ff97957ce1f8c181931908dfb",
+  "repository": "lean4human/L4H-20261226-023311-E423-ShannonNearestRadicalLaterFixedPoint",
+  "reviewer_operation": "site-review-eQIplw3suKrxnrFys8Q7KRalTBfValCONxlczt8pssc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source's expectation comes immediately after the finite list of fixed points, so a further fixed point has index strictly above ten million. The proposed existential asks for such a witness under the full rule. The verified finite replay supplies no answer outside its bound. This is a separate existential question past the finite classification, without a universal or infinitude claim.",
+  "source_digest": "07b49bc7729d19baccad1a00629ece82df02e60d4368f216bc7336b5f213cb83",
+  "target_id": "proposition"
+}
